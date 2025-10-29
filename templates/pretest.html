@@ -1,0 +1,252 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+/* Container utama */
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #d9e8d4;
+}
+
+/* Judul */
+h2 {
+  text-align: center;
+  color: #1b5e20;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Garis bawah judul */
+.header-line {
+  height: 4px;
+  width: 80px;
+  margin: 10px auto 30px;
+  background: #66bb6a;
+  border-radius: 3px;
+}
+
+/* Kotak pertanyaan */
+.question-box {
+  background: #f0f9f0;
+  padding: 20px;
+  border: 1px solid #c5e1a5;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Pertanyaan */
+.question-box p {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #155e2c;
+}
+
+/* Label pilihan jawaban */
+label {
+  display: block;
+  margin-left: 15px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Tombol submit */
+.btn-submit {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  transform: translateY(-2px);
+}
+</style>
+
+<div class="container">
+  <h2>🕌 Pretest Bimbingan Pernikahan</h2>
+  <div class="header-line"></div>
+  <p style="text-align:center; color:#4e944f; margin-bottom:30px;">
+    Jawablah pertanyaan berikut dengan jujur untuk mengetahui pemahaman awal Anda.
+  </p>
+
+  <form method="POST">
+    <div class="question-box">
+      <p>1. Tujuan utama perkawinan dalam Islam adalah untuk mencapai...</p>
+      <label><input type="radio" name="q1" value="a" required> Kekayaan dan keturunan</label>
+      <label><input type="radio" name="q1" value="b"> Status sosial yang tinggi </label>
+      <label><input type="radio" name="q1" value="c"> Ketenangan jiwa (Sakinah) </label>
+      <label><input type="radio" name="q1" value="d"> Kesenangan dunia </label>
+    </div>
+
+    <div class="question-box">
+      <p>2. Dalam membangun keluarga sakinah, prinsip mu’asyarah bil ma’ruf berarti...</p>
+      <label><input type="radio" name="q2" value="a" required> Saling menguntungkan secara materi</label>
+      <label><input type="radio" name="q2" value="b"> Saling memperlakukan pasangan dengan baik dan bermartabat </label>
+      <label><input type="radio" name="q2" value="c"> Saling menuntut keinginan masing-masing</label>
+      <label><input type="radio" name="q2" value="d"> Menang sendiri dalam setiap perbedaan</label>
+    </div>
+
+    <div class="question-box">
+      <p>3. Salah satu ciri keluarga sakinah adalah...</p>
+      <label><input type="radio" name="q3" value="a" required> Mengutamakan ego pribadi </label>
+      <label><input type="radio" name="q3" value="b"> Menyelesaikan masalah dengan musyawarah </label>
+      <label><input type="radio" name="q3" value="c"> AMengandalkan pihak luar</label>
+      <label><input type="radio" name="q3" value="d"> Menghindari komunikasi</label>
+    </div>
+
+    <div class="question-box">
+      <p>4. Tujuan syariat Islam dalam keluarga disebut Maqashid Syariah, kecuali...</p>
+      <label><input type="radio" name="q4" value="a" required> Menjaga agama </label>
+      <label><input type="radio" name="q4" value="b"> Menjaga keturunan </label>
+      <label><input type="radio" name="q4" value="c"> Menjaga kehormatan bangsa</label>
+      <label><input type="radio" name="q4" value="d"> Menjaga akal</label>
+    </div>
+
+    <div class="question-box">
+      <p>5.	Dalam kehidupan rumah tangga modern, tantangan umum yang sering terjadi adalah...</p>
+      <label><input type="radio" name="q5" value="a" required> Penggunaan media sosial yang berlebihan </label>
+      <label><input type="radio" name="q5" value="b"> Keterbatasan alat komunikasi </label>
+      <label><input type="radio" name="q5" value="c"> Tidak adanya hiburan</label>
+      <label><input type="radio" name="q5" value="d"> Tidak adanya teman</label>
+    </div>
+
+    <div class="question-box">
+      <p>6.	Cinta dalam keluarga menurut teori Segitiga Cinta Sternberg mencakup...</p>
+      <label><input type="radio" name="q6" value="a" required> Emosi, ekonomi, dan tanggung jawab </label>
+      <label><input type="radio" name="q6" value="b"> Kedekatan emosi, gairah, dan komitmen </label>
+      <label><input type="radio" name="q6" value="c"> Cinta, karier, dan keluarga besar</label>
+      <label><input type="radio" name="q6" value="d"> Perhatian, hadiah, dan kekuasaan</label>
+    </div>
+
+    <div class="question-box">
+      <p>7.	Dalam relasi suami istri, prinsip musyawarah berarti...</p>
+      <label><input type="radio" name="q7" value="a" required> Membiarkan pasangan mengambil keputusan sendiri </label>
+      <label><input type="radio" name="q7" value="b"> Diskusi bersama dalam mengambil keputusan keluarga </label>
+      <label><input type="radio" name="q7" value="c"> Mengalah agar cepat selesai</label>
+      <label><input type="radio" name="q7" value="d"> Tidak membicarakan masalah</label>
+    </div>
+
+    <div class="question-box">
+      <p>8.	Bahasa cinta (love language) yang menunjukkan kasih dengan tindakan nyata adalah...</p>
+      <label><input type="radio" name="q8" value="a" required> Kata-kata afirmasi</label>
+      <label><input type="radio" name="q8" value="b"> Waktu berkualitas </label>
+      <label><input type="radio" name="q8" value="c"> Pelayanan (acts of service) </label>
+      <label><input type="radio" name="q8" value="d"> Sentuhan fisik</label>
+    </div>
+
+    <div class="question-box">
+      <p>9.	Contoh sikap penghancur hubungan adalah...</p>
+      <label><input type="radio" name="q9" value="a" required> Kritik yang membangun</label>
+      <label><input type="radio" name="q9" value="b"> Mendengarkan aktif </label>
+      <label><input type="radio" name="q9" value="c"> Membela diri dan menyalahkan pasangan </label>
+      <label><input type="radio" name="q9" value="d"> Memuji pasangan di depan umum</label>
+    </div>
+
+    <div class="question-box">
+      <p>10.	Dalam memenuhi kebutuhan keluarga, prinsip utama yang harus dijaga adalah...</p>
+      <label><input type="radio" name="q10" value="a" required> Halal dan bersyukur</label>
+      <label><input type="radio" name="q10" value="b"> Cepat dan instan </label>
+      <label><input type="radio" name="q10" value="c"> Banyak dan berlimpah </label>
+      <label><input type="radio" name="q10" value="d"> Meniru orang lain</label>
+    </div>
+
+    <div class="question-box">
+      <p>11.	Pembagian peran ideal dalam rumah tangga menurut Islam adalah...</p>
+      <label><input type="radio" name="q11" value="a" required> Tugas hanya di tangan suami</label>
+      <label><input type="radio" name="q11" value="b"> Tanggung jawab bersama sesuai kesepakatan </label>
+      <label><input type="radio" name="q11" value="c"> Semua pekerjaan diatur mertua </label>
+      <label><input type="radio" name="q11" value="d"> Istri saja yang mengatur</label>
+    </div>
+
+    <div class="question-box">
+      <p>12.	Salah satu strategi agar keuangan keluarga sehat adalah...</p>
+      <label><input type="radio" name="q12" value="a" required> Belanja sesuai keinginan</label>
+      <label><input type="radio" name="q12" value="b"> Hidup sederhana dan hemat </label>
+      <label><input type="radio" name="q12" value="c"> Menggunakan kartu kredit tanpa batas </label>
+      <label><input type="radio" name="q12" value="d"> Tidak membuat rencana</label>
+    </div>
+    <div class="question-box">
+      <p>13.	Dalam pengasuhan anak, prinsip (mencontohkan) lebih efektif karena...</p>
+      <label><input type="radio" name="q13" value="a" required> Anak lebih banyak belajar dari perilaku orang tua</label>
+      <label><input type="radio" name="q13" value="b"> Anak takut dimarahi </label>
+      <label><input type="radio" name="q13" value="c"> Anak malas mendengarkan nasihat </label>
+      <label><input type="radio" name="q13" value="d"> Anak ingin cepat selesai</label>
+    </div>
+
+    <div class="question-box">
+      <p>14.	Kesalahan umum dalam pola asuh adalah...</p>
+      <label><input type="radio" name="q14" value="a" required> Terlalu tegas</label>
+      <label><input type="radio" name="q14" value="b"> Kurang peduli dan tidak konsisten </label>
+      <label><input type="radio" name="q14" value="c"> Memberi contoh baik </label>
+      <label><input type="radio" name="q14" value="d"> Konsisten dengan aturan</label>
+    </div>
+
+    <div class="question-box">
+      <p>15.	Ciri anak berkualitas secara moral adalah...</p>
+      <label><input type="radio" name="q15" value="a" required> Mengikuti tren media sosial</label>
+      <label><input type="radio" name="q15" value="b"> Sadar akan keberadaan Allah dan berbuat baik </label>
+      <label><input type="radio" name="q15" value="c"> Sering bersaing dengan teman </label>
+      <label><input type="radio" name="q15" value="d"> Patuh karena takut</label>
+    </div>
+
+    <div class="question-box">
+      <p>16.	Dalam era digital, menjaga kemaslahatan keluarga berarti...</p>
+      <label><input type="radio" name="q16" value="a" required> Mengontrol penggunaan gawai dan media sosial dengan bijak</label>
+      <label><input type="radio" name="q16" value="b"> Melarang anak menggunakan teknologi </label>
+      <label><input type="radio" name="q16" value="c"> Mengabaikan aktivitas online anak </label>
+      <label><input type="radio" name="q16" value="d"> Membiarkan tanpa pengawasan</label>
+    </div>
+
+    <div class="question-box">
+      <p>17.	Prinsip taradhin dalam rumah tangga berarti...</p>
+      <label><input type="radio" name="q17" value="a" required> Saling ridho untuk memperoleh ridho Allah</label>
+      <label><input type="radio" name="q17" value="b"> Mengalah demi kedamaian </label>
+      <label><input type="radio" name="q17" value="c"> Menghindari diskusi </label>
+      <label><input type="radio" name="q17" value="d"> Selalu menuruti satu pihak</label>
+    </div>
+
+    <div class="question-box">
+      <p>18.	Salah satu bentuk kesalingan (mubadalah) dalam keluarga adalah...</p>
+      <label><input type="radio" name="q18" value="a" required> Suami membantu pekerjaan domestik</label>
+      <label><input type="radio" name="q18" value="b"> Istri bekerja sendiri tanpa izin </label>
+      <label><input type="radio" name="q18" value="c"> Anak menggantikan peran orang tua </label>
+      <label><input type="radio" name="q18" value="d"> Hanya suami yang berhak memutuskan</label>
+    </div>
+
+    <div class="question-box">
+      <p>19.	Dalam menghadapi konflik rumah tangga, hal pertama yang harus dilakukan adalah...</p>
+      <label><input type="radio" name="q19" value="a" required> Menenangkan diri sebelum berdiskusi</label>
+      <label><input type="radio" name="q19" value="b"> Meninggalkan rumah </label>
+      <label><input type="radio" name="q19" value="c"> Membalas dengan emosi </label>
+      <label><input type="radio" name="q19" value="d"> Mengadu ke media sosial</label>
+    </div>
+
+    <div class="question-box">
+      <p>20.	Keluarga sakinah akan terwujud jika...</p>
+      <label><input type="radio" name="q20" value="a" required> Dibangun dengan iman, kasih sayang, dan keadilan</label>
+      <label><input type="radio" name="q20" value="b"> Hanya berfokus pada materi </label>
+      <label><input type="radio" name="q20" value="c"> Tidak pernah berselisih </label>
+      <label><input type="radio" name="q20" value="d"> Mengikuti budaya luar</label>
+    </div>
+
+
+    <div class="submit-section" style="margin-top:30px;">
+      <button type="submit" class="btn-submit">✅ Selesai & Lanjut ke Materi</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

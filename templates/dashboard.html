@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+.dashboard {
+  max-width: 800px;
+  margin: 70px auto;
+  text-align: center;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.dashboard h2 {
+  color: #1b5e20;
+  font-weight: 700;
+}
+.dashboard p {
+  color: #2e7d32;
+  margin: 20px 0;
+  font-weight: 500;
+}
+.btn-main {
+  display: inline-block;
+  background: linear-gradient(90deg, #2e7d32, #43a047);
+  color: #fff;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-main:hover {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  transform: scale(1.03);
+}
+</style>
+
+<div class="dashboard">
+  <h2>🌸 Selamat Datang di Sistem Bimbingan Pernikahan 🌸</h2>
+  <p>Program ini membantu calon pengantin memahami makna pernikahan yang sakinah, mawaddah, dan rahmah.</p>
+  <p>Silakan klik tombol di bawah ini untuk memulai pendaftaran bimbingan.</p>
+
+  <a href="{{ url_for('register') }}" class="btn-main">📝 Daftar Sekarang</a>
+</div>
+{% endblock %}

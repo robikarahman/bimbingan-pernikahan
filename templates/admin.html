@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+body {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e8f5e9 100%);
+}
+
+.admin-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px 35px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #d9e8d4;
+  max-width: 1200px;
+  margin: 50px auto;
+  overflow-x: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #1b5e20;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.header-line {
+  height: 4px;
+  width: 80px;
+  margin: 10px auto 25px;
+  background: #66bb6a;
+  border-radius: 3px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px 10px;
+  border: 1px solid #c5e1a5;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #2e7d32;
+}
+
+th {
+  background: #e8f5e9;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background: #f8fdf8;
+}
+
+.btn-export {
+  display: inline-block;
+  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  color: white;
+  font-weight: 600;
+  padding: 10px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  margin-top: 15px;
+}
+
+.btn-export:hover {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  transform: scale(1.03);
+}
+</style>
+
+<div class="admin-card">
+  <h2>📋 Data Peserta Bimbingan</h2>
+  <div class="header-line"></div>
+
+  <a href="{{ url_for('export_csv') }}" class="btn-export">⬇️ Export CSV</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama Suami</th>
+        <th>Nama Istri</th>
+        <th>Alamat</th>
+        <th>Pretest Score</th>
+        <th>Posttest Score</th>
+        <th>Daftar Pada</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row.nama_pria }}</td>
+        <td>{{ row.nama_wanita }}</td>
+        <td>{{ row.alamat }}</td>
+        <td>{{ row.pre_score if row.pre_score is not none else '-' }}</td>
+        <td>{{ row.post_score if row.post_score is not none else '-' }}</td>
+        <td>{{ row.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

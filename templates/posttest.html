@@ -1,0 +1,379 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+/* Background lembut */
+body {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e8f5e9 100%);
+}
+
+/* Card form */
+.form-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px 50px;
+  max-width: 900px;
+  margin: 60px auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d9e8d4;
+  transition: transform 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Judul */
+h2 {
+  font-weight: 700;
+  color: #1b5e20;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Garis bawah judul */
+.header-line {
+  height: 4px;
+  width: 80px;
+  margin: 10px auto 30px;
+  background: #66bb6a;
+  border-radius: 3px;
+}
+
+/* Teks soal */
+p {
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 6px;
+}
+
+/* Label & input radio */
+label {
+  display: block;
+  background: #ffffff;
+  border: 1.5px solid #c5e1a5;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+label:hover {
+  background: #e8f5e9;
+  border-color: #81c784;
+}
+
+input[type="radio"] {
+  margin-right: 10px;
+}
+
+/* Tombol submit */
+.btn-submit {
+  background: linear-gradient(90deg, #2e7d32, #388e3c);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  margin-top: 20px;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  transform: scale(1.03);
+}
+
+/* Box soal */
+.soal-box {
+  background: #f9fff9;
+  padding: 20px 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #d9e8d4;
+}
+</style>
+
+<div class="form-card">
+  <h2>🕌 Posttest Bimbingan Pernikahan</h2>
+  <div class="header-line"></div>
+
+  <form method="POST">
+    <!-- Soal 1 -->
+    <div class="soal-box">
+      <p>1. Tujuan keluarga Islami harus sejalan dengan maqashid syariah, yaitu menjaga lima hal. Berikut yang bukan termasuk di dalamnya adalah...</p>
+      <label><input type="radio" name="q1" value="a" required> Lingkungan</label>
+      <label><input type="radio" name="q1" value="b"> Agama</label>
+      <label><input type="radio" name="q1" value="c"> Harta</label>
+      <label><input type="radio" name="q1" value="d"> Keturunan</label>
+    </div>
+
+    <!-- Soal 2 -->
+    <div class="soal-box">
+      <p>2. Keadilan, keseimbangan, dan kesalingan merupakan pondasi dari...</p>
+      <label><input type="radio" name="q2" value="a" required> Bangunan keluarga sakinah</label>
+      <label><input type="radio" name="q2" value="b"> Strategi ekonomi keluarga</label>
+      <label><input type="radio" name="q2" value="c"> Tahapan perkembangan anak</label>
+      <label><input type="radio" name="q2" value="d"> Psikologi relasi sosial</label>
+    </div>
+
+    <!-- Soal 3 -->
+    <div class="soal-box">
+      <p>3. Salah satu bentuk “mu’asyarah bil ma’ruf” di era digital adalah...</p>
+      <label><input type="radio" name="q3" value="a" required> Menghormati privasi pasangan di media sosial</label>
+      <label><input type="radio" name="q3" value="b"> Membuka chat pasangan tanpa izin</label>
+      <label><input type="radio" name="q3" value="c"> Membandingkan pasangan di publik</label>
+      <label><input type="radio" name="q3" value="d"> Mengontrol semua aktivitas pasangan</label>
+    </div>
+
+    <!-- Soal 4 -->
+    <div class="soal-box">
+      <p>4. Arti “mitsaqan ghalidhan” dalam pernikahan adalah...</p>
+      <label><input type="radio" name="q4" value="a" required> Janji kokoh antara suami-istri dengan Allah</label>
+      <label><input type="radio" name="q4" value="b"> Janji ringan antara dua pihak</label>
+      <label><input type="radio" name="q4" value="c"> Perjanjian sosial biasa</label>
+      <label><input type="radio" name="q4" value="d"> Kesepakatan ekonomi</label>
+    </div>
+
+    <!-- Soal 5 -->
+    <div class="soal-box">
+      <p>5. Ketika terjadi perbedaan pandangan tentang prioritas keuangan (misal: rumah vs umroh), maka menurut maqashid syariah yang dipilih adalah...</p>
+      <label><input type="radio" name="q5" value="a" required> Rumah, karena termasuk kemaslahatan primer</label>
+      <label><input type="radio" name="q5" value="b"> Umroh, karena ibadah lebih penting</label>
+      <label><input type="radio" name="q5" value="c"> Liburan, karena menyenangkan keluarga</label>
+      <label><input type="radio" name="q5" value="d"> Investasi pribadi</label>
+    </div>
+
+    <!-- Soal 6 -->
+    <div class="soal-box">
+      <p>6. Keluarga disebut rahmatan lil ‘alamin jika...</p>
+      <label><input type="radio" name="q6" value="a" required> Memberi manfaat bagi diri, keluarga, dan lingkungan</label>
+      <label><input type="radio" name="q6" value="b"> Menutup diri dari masyarakat</label>
+      <label><input type="radio" name="q6" value="c"> Fokus pada ibadah ritual saja</label>
+      <label><input type="radio" name="q6" value="d"> Tidak berhubungan dengan orang lain</label>
+    </div>
+
+    <!-- Soal 7 -->
+    <div class="soal-box">
+      <p>7. Dalam konteks pasangan muda, kesepakatan pernikahan (“dialog pasangan”) penting untuk...</p>
+      <label><input type="radio" name="q7" value="a" required> Menyatukan visi dan nilai dalam keluarga</label>
+      <label><input type="radio" name="q7" value="b"> Menentukan siapa yang berkuasa</label>
+      <label><input type="radio" name="q7" value="c"> Menghindari komunikasi</label>
+      <label><input type="radio" name="q7" value="d"> Mengatur ekonomi semata</label>
+    </div>
+
+    <!-- Soal 8 -->
+    <div class="soal-box">
+      <p>8. Ikrar perkawinan yang sehat mengandung unsur...</p>
+      <label><input type="radio" name="q8" value="a" required> Kesetiaan, musyawarah, dan ridho</label>
+      <label><input type="radio" name="q8" value="b"> Kompetisi antar pasangan</label>
+      <label><input type="radio" name="q8" value="c"> Dominasi salah satu pihak</label>
+      <label><input type="radio" name="q8" value="d"> Menghindari tanggung jawab</label>
+    </div>
+
+    <!-- Soal 9 -->
+    <div class="soal-box">
+      <p>9. Dalam segitiga cinta Sternberg, komitmen berperan sebagai...</p>
+      <label><input type="radio" name="q9" value="a" required> Pondasi stabilitas hubungan</label>
+      <label><input type="radio" name="q9" value="b"> Bentuk ekspresi emosional</label>
+      <label><input type="radio" name="q9" value="c"> Sumber gairah fisik</label>
+      <label><input type="radio" name="q9" value="d"> Aspek hiburan</label>
+    </div>
+
+    <!-- Soal 10 -->
+    <div class="soal-box">
+      <p>10. Keluarga harmonis akan terwujud bila pasangan memiliki...</p>
+      <label><input type="radio" name="q10" value="a" required> Kedekatan emosi, gairah, dan komitmen</label>
+      <label><input type="radio" name="q10" value="b"> Hubungan finansial kuat</label>
+      <label><input type="radio" name="q10" value="c"> Persamaan hobi</label>
+      <label><input type="radio" name="q10" value="d"> Tidak pernah konflik</label>
+    </div>
+
+    <!-- Soal 11 -->
+    <div class="soal-box">
+      <p>11. Contoh sikap pembangun hubungan adalah...</p>
+      <label><input type="radio" name="q11" value="a" required> Mengabaikan kebutuhan pasangan</label>
+      <label><input type="radio" name="q11" value="b"> Membela diri terus-menerus</label>
+      <label><input type="radio" name="q11" value="c"> Menyimpan dendam</label>
+      <label><input type="radio" name="q11" value="d"> Menghargai pendapat pasangan</label>
+    </div>
+
+    <!-- Soal 12 -->
+    <div class="soal-box">
+      <p>12. Prinsip penting dalam komunikasi keluarga adalah...</p>
+      <label><input type="radio" name="q12" value="a" required> Menang sendiri dalam percakapan</label>
+      <label><input type="radio" name="q12" value="b"> Mendengarkan aktif dan memperjelas harapan</label>
+      <label><input type="radio" name="q12" value="c"> Menghindari pembicaraan sulit</label>
+      <label><input type="radio" name="q12" value="d"> Menggunakan kata-kata tajam</label>
+    </div>
+
+    <!-- Soal 13 -->
+    <div class="soal-box">
+      <p>13. Dalam konteks media sosial, sikap penghancur hubungan yang sering terjadi adalah...</p>
+      <label><input type="radio" name="q13" value="a" required> Membandingkan pasangan dengan orang lain</label>
+      <label><input type="radio" name="q13" value="b"> Menyampaikan apresiasi publik</label>
+      <label><input type="radio" name="q13" value="c"> Mengunggah momen kebersamaan</label>
+      <label><input type="radio" name="q13" value="d"> Menyapa dengan sopan</label>
+    </div>
+
+    <!-- Soal 14 -->
+    <div class="soal-box">
+      <p>14. Bahasa cinta “waktu berkualitas” paling tepat diwujudkan dengan...</p>
+      <label><input type="radio" name="q14" value="a" required> Memberi hadiah mahal</label>
+      <label><input type="radio" name="q14" value="b"> Fokus bersama tanpa gangguan gadget</label>
+      <label><input type="radio" name="q14" value="c"> Menyentuh pasangan di depan umum</label>
+      <label><input type="radio" name="q14" value="d"> Membicarakan pekerjaan</label>
+    </div>
+
+    <!-- Soal 15 -->
+    <div class="soal-box">
+      <p>15. Pengelolaan konflik yang sehat diawali dengan...</p>
+      <label><input type="radio" name="q15" value="a" required> Menenangkan diri dan berempati</label>
+      <label><input type="radio" name="q15" value="b"> Menyalahkan pihak lain</label>
+      <label><input type="radio" name="q15" value="c"> Menghindari komunikasi</label>
+      <label><input type="radio" name="q15" value="d"> Membuka masalah ke publik</label>
+    </div>
+
+    <!-- Soal 16 -->
+    <div class="soal-box">
+      <p>16. Menurut Gottman, pasangan harmonis memiliki rasio kata positif dan negatif sebesar...</p>
+      <label><input type="radio" name="q16" value="a" required> 1 : 8</label>
+      <label><input type="radio" name="q16" value="b"> 8 : 1</label>
+      <label><input type="radio" name="q16" value="c"> 5 : 1</label>
+      <label><input type="radio" name="q16" value="d"> 3 : 3</label>
+    </div>
+
+    <!-- Soal 17 -->
+    <div class="soal-box">
+      <p>17. Prinsip halal dalam memenuhi kebutuhan keluarga berarti...</p>
+      <label><input type="radio" name="q17" value="a" required> Mencari uang sebanyak mungkin</label>
+      <label><input type="radio" name="q17" value="b"> Memastikan semua rezeki berasal dari cara yang diridhai Allah</label>
+      <label><input type="radio" name="q17" value="c"> Mengikuti tren ekonomi</label>
+      <label><input type="radio" name="q17" value="d"> Mengabaikan sumbernya</label>
+    </div>
+    <!-- Soal 18 -->
+    <div class="soal-box">
+      <p>18. Prinsip “thayyib” dalam keluarga Islami bermakna...</p>
+      <label><input type="radio" name="q18" value="a" required> Segala sesuatu yang membawa kebaikan dan keberkahan</label>
+      <label><input type="radio" name="q18" value="b"> Hanya makanan halal saja</label>
+      <label><input type="radio" name="q18" value="c"> Hidup sederhana tanpa ibadah</label>
+      <label><input type="radio" name="q18" value="d"> Tidak peduli asal harta</label>
+    </div>
+
+    <!-- Soal 19 -->
+    <div class="soal-box">
+      <p>19. Prinsip qana’ah dalam rumah tangga dapat diwujudkan dengan...</p>
+      <label><input type="radio" name="q19" value="a" required> Menerima rezeki dengan syukur dan tidak berlebih-lebihan</label>
+      <label><input type="radio" name="q19" value="b"> Tidak mau berusaha</label>
+      <label><input type="radio" name="q19" value="c"> Menghabiskan semua penghasilan</label>
+      <label><input type="radio" name="q19" value="d"> Membandingkan rezeki dengan orang lain</label>
+    </div>
+
+    <!-- Soal 20 -->
+    <div class="soal-box">
+      <p>20. Salah satu peran penting suami dalam keluarga Islami adalah...</p>
+      <label><input type="radio" name="q20" value="a" required> Menjadi qawwam, pemimpin dan pelindung keluarga</label>
+      <label><input type="radio" name="q20" value="b"> Menyerahkan semua urusan kepada istri</label>
+      <label><input type="radio" name="q20" value="c"> Menghindari tanggung jawab</label>
+      <label><input type="radio" name="q20" value="d"> Fokus bekerja tanpa peduli keluarga</label>
+    </div>
+
+    <!-- Soal 21 -->
+    <div class="soal-box">
+      <p>21. Salah satu bentuk tanggung jawab istri dalam keluarga adalah...</p>
+      <label><input type="radio" name="q21" value="a" required> Menjaga kehormatan diri dan keluarga</label>
+      <label><input type="radio" name="q21" value="b"> Mengabaikan anak</label>
+      <label><input type="radio" name="q21" value="c"> Tidak mau berkomunikasi dengan suami</label>
+      <label><input type="radio" name="q21" value="d"> Membicarakan aib suami di publik</label>
+    </div>
+
+    <!-- Soal 22 -->
+    <div class="soal-box">
+      <p>22. Anak dalam keluarga disebut sebagai “amanah” karena...</p>
+      <label><input type="radio" name="q22" value="a" required> Diberikan oleh Allah dan harus dipertanggungjawabkan</label>
+      <label><input type="radio" name="q22" value="b"> Milik pribadi orang tua</label>
+      <label><input type="radio" name="q22" value="c"> Objek untuk kebanggaan sosial</label>
+      <label><input type="radio" name="q22" value="d"> Beban tanggung jawab semata</label>
+    </div>
+
+    <!-- Soal 23 -->
+    <div class="soal-box">
+      <p>23. Salah satu bentuk tanggung jawab orang tua dalam pendidikan anak adalah...</p>
+      <label><input type="radio" name="q23" value="a" required> Memberi contoh akhlak yang baik</label>
+      <label><input type="radio" name="q23" value="b"> Memenuhi keinginan materi semata</label>
+      <label><input type="radio" name="q23" value="c"> Menyerahkan sepenuhnya kepada sekolah</label>
+      <label><input type="radio" name="q23" value="d"> Menghindari keterlibatan dalam pendidikan</label>
+    </div>
+
+    <!-- Soal 24 -->
+    <div class="soal-box">
+      <p>24. Keteladanan utama dalam rumah tangga Nabi Muhammad SAW adalah...</p>
+      <label><input type="radio" name="q24" value="a" required> Lemah lembut, adil, dan penuh kasih sayang</label>
+      <label><input type="radio" name="q24" value="b"> Otoriter dan keras</label>
+      <label><input type="radio" name="q24" value="c"> Mengabaikan urusan rumah tangga</label>
+      <label><input type="radio" name="q24" value="d"> Mementingkan urusan dunia</label>
+    </div>
+
+    <!-- Soal 25 -->
+    <div class="soal-box">
+      <p>25. Prinsip musyawarah dalam keluarga berfungsi untuk...</p>
+      <label><input type="radio" name="q25" value="a" required> Menyatukan pandangan dan mengambil keputusan bersama</label>
+      <label><input type="radio" name="q25" value="b"> Membiarkan salah satu pihak memutuskan</label>
+      <label><input type="radio" name="q25" value="c"> Menghindari diskusi yang sulit</label>
+      <label><input type="radio" name="q25" value="d"> Menang sendiri dalam perdebatan</label>
+    </div>
+
+    <!-- Soal 26 -->
+    <div class="soal-box">
+      <p>26. Salah satu ciri keluarga sakinah mawaddah warahmah adalah...</p>
+      <label><input type="radio" name="q26" value="a" required> Adanya kasih sayang dan ketenangan batin</label>
+      <label><input type="radio" name="q26" value="b"> Konflik yang dibiarkan berlarut-larut</label>
+      <label><input type="radio" name="q26" value="c"> Ketidakharmonisan terus menerus</label>
+      <label><input type="radio" name="q26" value="d"> Tidak ada komunikasi</label>
+    </div>
+
+    <!-- Soal 27 -->
+    <div class="soal-box">
+      <p>27. Dalam Islam, perceraian diperbolehkan jika...</p>
+      <label><input type="radio" name="q27" value="a" required> Sudah tidak ada jalan untuk mempertahankan rumah tangga secara baik</label>
+      <label><input type="radio" name="q27" value="b"> Ada keinginan menikah lagi</label>
+      <label><input type="radio" name="q27" value="c"> Tidak cocok secara ekonomi</label>
+      <label><input type="radio" name="q27" value="d"> Bosan dengan pasangan</label>
+    </div>
+
+    <!-- Soal 28 -->
+    <div class="soal-box">
+      <p>28. Ketika pasangan sedang emosi, langkah terbaik adalah...</p>
+      <label><input type="radio" name="q28" value="a" required> Diam, menenangkan diri, lalu berbicara dengan kepala dingin</label>
+      <label><input type="radio" name="q28" value="b"> Membalas dengan emosi</label>
+      <label><input type="radio" name="q28" value="c"> Mengungkit kesalahan lama</label>
+      <label><input type="radio" name="q28" value="d"> Pergi tanpa komunikasi</label>
+    </div>
+
+    <!-- Soal 29 -->
+    <div class="soal-box">
+      <p>29. Prinsip “saling menutupi kekurangan pasangan” dalam Islam termasuk dalam makna...</p>
+      <label><input type="radio" name="q29" value="a" required> Pakaian bagi satu sama lain</label>
+      <label><input type="radio" name="q29" value="b"> Kepemimpinan sepihak</label>
+      <label><input type="radio" name="q29" value="c"> Kemandirian total</label>
+      <label><input type="radio" name="q29" value="d"> Keterbukaan tanpa batas</label>
+    </div>
+
+    <!-- Soal 30 -->
+    <div class="soal-box">
+      <p>30. Tujuan utama pernikahan dalam Islam adalah...</p>
+      <label><input type="radio" name="q30" value="a" required> Membangun keluarga yang sakinah, mawaddah, dan warahmah</label>
+      <label><input type="radio" name="q30" value="b"> Mengejar status sosial</label>
+      <label><input type="radio" name="q30" value="c"> Memenuhi kebutuhan duniawi semata</label>
+      <label><input type="radio" name="q30" value="d"> Mengikuti budaya</label>
+    </div>
+
+
+    <div class="text-center">
+      <button type="submit" class="btn-submit">
+        📊 Lihat Hasil Posttest
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
